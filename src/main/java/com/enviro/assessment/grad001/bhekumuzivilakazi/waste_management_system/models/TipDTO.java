@@ -10,14 +10,14 @@ import jakarta.validation.constraints.Size;
  */
 public class TipDTO {
     
-    @NotNull(groups = CreateGroup.class, message = "Title cannot be null during Adding")
-    @NotBlank(groups = CreateGroup.class, message =  "Title cannot be blank during Adding")
-    @Size(min = 2, groups = CreateGroup.class, message = "Title must have at least 2 characters")
+    @NotNull(groups = CreateGroup.class, message = "Title cannot be null, blank or less than 2 characters")
+    @NotBlank(groups = CreateGroup.class, message =  "Title cannot be null, blank or less than 2 characters")
+    @Size(min = 2, groups = CreateGroup.class, message = "Title cannot be null, blank or less than 2 characters")
     private String title;  // The title of the tip
 
-    @NotNull(groups = CreateGroup.class, message = "Description cannot be null during Adding")
-    @NotBlank(groups = CreateGroup.class, message =  "Description cannot be blank during Adding")
-    @Size(min = 2, groups = CreateGroup.class, message = "Description must have at least 2 characters")
+    @NotNull(groups = CreateGroup.class, message = "Description cannot be null, blank or less than 2 characters")
+    @NotBlank(groups = CreateGroup.class, message =  "Description cannot be null, blank or less than 2 characters")
+    @Size(min = 2, groups = CreateGroup.class, message = "Description cannot be null, blank or less than 2 characters")
     private String information;  // The description or information about the tip
 
     /**

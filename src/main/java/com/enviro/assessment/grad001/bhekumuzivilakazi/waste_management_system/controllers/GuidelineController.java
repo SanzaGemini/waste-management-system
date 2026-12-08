@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -99,7 +98,7 @@ public class GuidelineController {
     public ResponseEntity<ApiResponse<Object>> deleteGuideline(@PathVariable Long id) {
         try {
             guidelineService.deleteGuideline(id);  // Delete the guideline using the service
-            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully"), HttpStatus.OK);  // Return 204 No Content
+            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the guideline was not found for deletion
         }

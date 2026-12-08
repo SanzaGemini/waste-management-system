@@ -6,7 +6,6 @@ import java.util.Random;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,8 +26,6 @@ import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.m
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.TipDTO;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.response.ApiResponse;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.service.TipService;
-
-import jakarta.validation.Valid;
 
 /**
  * This controller handles CRUD operations for the Tip entity in the waste management system.
@@ -119,7 +116,7 @@ public class TipController {
         try {
             tipService.deleteTip(id);  // Delete the tip using the service
             List<Tip> remainingTips = tipService.getTips();  // Get the updated list after deletion
-            return new ResponseEntity<>(ApiResponse.success(remainingTips), HttpStatus.OK);  // Return the remaining tips list
+            return new ResponseEntity<>(ApiResponse.success("Tip deleted successfully with ID: " + id), HttpStatus.OK);  // Return the remaining tips list
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the tip was not found for deletion
         }

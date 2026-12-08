@@ -117,7 +117,7 @@ public class GuidelineIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("success"))  // Check the status field
                 .andExpect(jsonPath("$.message").value("Request was successful"))  // Check the message
-                .andExpect(jsonPath("$.data").value("Guideline deleted successfully")); // Check the remaining guideline title
+                .andExpect(jsonPath("$.data").value("Guideline deleted successfully with ID: " + guideline.getId())); // Check the remaining guideline title
                 
     }
 

@@ -111,7 +111,7 @@ public class TipsIT {
         mockMvc.perform(delete("/api/v1/tips/{id}", tip.getId()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("success"))
-                .andExpect(jsonPath("$.message").value("Request was successful"));
+                .andExpect(jsonPath("$.data").value("Tip deleted successfully with ID: " + tip.getId()));
 
         // Ensure the tip is deleted
         assert tipRepository.findById(tip.getId()).isEmpty();
@@ -134,6 +134,6 @@ public class TipsIT {
                 .content("{\"title\":\"\"}")) // Invalid data: title is empty
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value("error"))
-                .andExpect(jsonPath("$.message").exists());
+                .andExpect(jsonPath("$.data.title").value("Title cannot be null, blank or less than 2 characters"));
     }
 }

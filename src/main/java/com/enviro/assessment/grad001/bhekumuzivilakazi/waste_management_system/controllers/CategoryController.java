@@ -46,7 +46,7 @@ public class CategoryController {
     public ResponseEntity<ApiResponse<Object>> addCategory(@RequestBody @Validated(CreateGroup.class) CategoryDTO categoryDTO){
         // Call service to save the category and return the response with success status
         Category savedCategory = categoryService.saveCategory(categoryDTO); 
-        return new ResponseEntity<>(ApiResponse.success(savedCategory), HttpStatus.CREATED); // Return 201 Creted
+        return new ResponseEntity<>(ApiResponse.success(savedCategory), HttpStatus.CREATED); // Return 201 Created
     }
 
     /**
@@ -101,7 +101,7 @@ public class CategoryController {
     public ResponseEntity<ApiResponse<Object>> deleteCategory(@PathVariable Long id){
         try {
             categoryService.deleteCategory(id);  // Delete the category using the service
-            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully"), HttpStatus.OK);  // Return 204 No Content
+            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the category was not found for deletion
         }  
