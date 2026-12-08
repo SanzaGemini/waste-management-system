@@ -64,9 +64,9 @@ public class ApiResponse<T> {
 
 
     // Static method for an error response with a map of error messages
-    public static ApiResponse<Object> error(Map<String,String> errorMessages) {
-        return new ApiResponse<>("error", errorMessages);
-    }
+    public static ApiResponse<Object> error(Map<String, String> errorMessages) {
+    return new ApiResponse<>("error", errorMessages);
+}
 
     // Static method for a failure response with a message
     public static ApiResponse<Object> failure(String message) {

@@ -6,19 +6,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.BindExceptionHandler;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.Category;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CategoryDTO;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CreateGroup;
@@ -97,11 +93,5 @@ public class CategoryController {
         categoryService.deleteCategory(id);  // Delete the category using the service
         return new ResponseEntity<>(ApiResponse.success("Category deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
       
-    }
-
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse<Object>>handleValidationException(MethodArgumentNotValidException ex){
-        return BindExceptionHandler.handleBindException(ex);
     }
 }
