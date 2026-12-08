@@ -47,15 +47,15 @@ public class GuidelineService {
      */
     @Transactional(readOnly = true)
     public Optional<Guideline> getGuidelineById(Long id) {
-        // Fetch the category from the repository
+        // Fetch the guideline from the repository
         Optional<Guideline> guideline = guidelineRepository.findById(id);
 
-        // If the category is not found, throw a NotFoundException
+        // If the guideline is not found, throw a NotFoundException
         if (!guideline.isPresent()) {
-            throw new NotFoundException("Category could not be found");
+            throw new NotFoundException("Guideline with ID " + id + " could not be found");
         }
 
-        // Return the found category
+        // Return the found guideline
         return guideline;
     }
 

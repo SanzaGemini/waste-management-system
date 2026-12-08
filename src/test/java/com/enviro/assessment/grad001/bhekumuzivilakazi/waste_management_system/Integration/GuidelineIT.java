@@ -127,7 +127,7 @@ public class GuidelineIT {
         mockMvc.perform(get("/api/v1/guidelines/{id}",99)) // Use an ID that doesn't exist
                 .andExpect(status().isNotFound()) // Expect 404 Not Found
                 .andExpect(jsonPath("$.status").value("failed"))
-                .andExpect(jsonPath("$.message").value("Category could not be found")); // Replace with your specific message
+                .andExpect(jsonPath("$.message").value("Guideline with ID 99 could not be found")); // Replace with your specific message
     }
 
     @Test
@@ -137,7 +137,7 @@ public class GuidelineIT {
                 .contentType("application/json")
                 .content("{\"title\": \"\"}")) // Assuming title is required but empty
                 .andExpect(status().isBadRequest()) // Expect 400 Bad Request
-                .andExpect(jsonPath("$.data.title").value("Title cannot be blank or Null or Less than 2 characters.")); 
+                .andExpect(jsonPath("$.data.title").value("Title cannot be null, blank or less than 2 characters")); 
     }
 
 

@@ -115,8 +115,7 @@ public class TipController {
     public ResponseEntity<ApiResponse<Object>> deleteTip(@PathVariable Long id) {
         try {
             tipService.deleteTip(id);  // Delete the tip using the service
-            List<Tip> remainingTips = tipService.getTips();  // Get the updated list after deletion
-            return new ResponseEntity<>(ApiResponse.success("Tip deleted successfully with ID: " + id), HttpStatus.OK);  // Return the remaining tips list
+            return new ResponseEntity<>(ApiResponse.success("Tip deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the tip was not found for deletion
         }
