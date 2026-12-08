@@ -62,4 +62,30 @@ public class GuidelineUnitTests {
         assertTrue(retrievedGuideline.isPresent());
         assertEquals("Recycling Tips", retrievedGuideline.get().getTitle());
     }
+
+    @Test
+    public void testUpdateGuidelineWithNullTitleKeepsExistingTitle() {
+        GuidelineDTO updateDTO = new GuidelineDTO();  // title left null
+        updateDTO.setInformation("Updated recycling information.");
+        when(guidelineRepository.findById(1L)).thenReturn(Optional.of(guideline));
+        when(guidelineRepository.save(any(Guideline.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Guideline updatedGuideline = guidelineService.updateGuideline(1L, updateDTO);
+
+        assertEquals("Recycling Tips", updatedGuideline.getTitle());
+        assertEquals("Updated recycling information.", updatedGuideline.getInformation());
+    }
+
+    @Test
+    public void testUpdateGuidelineWithNullInformationKeepsExistingInformation() {
+        GuidelineDTO updateDTO = new GuidelineDTO();  // information left null
+        updateDTO.setTitle("Updated Recycling Tips");
+        when(guidelineRepository.findById(1L)).thenReturn(Optional.of(guideline));
+        when(guidelineRepository.save(any(Guideline.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Guideline updatedGuideline = guidelineService.updateGuideline(1L, updateDTO);
+
+        assertEquals("Updated Recycling Tips", updatedGuideline.getTitle());
+        assertEquals("These are some tips for recycling.", updatedGuideline.getInformation());
+    }
 }

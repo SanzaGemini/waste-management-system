@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
@@ -25,6 +27,10 @@ public class Tip {
 
     @Column(name = "Information")
     private String information;  // Description or details about the tip
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;  // The category to which this tip belongs
 
     /**
      * Default constructor for the Tip entity.
@@ -76,12 +82,12 @@ public class Tip {
      */
     public void updateTip(TipDTO tipDTO) {
         // Update title if the new value is different from the current one
-        if (this.title == null || !this.title.equals(tipDTO.getTitle())) {
+        if (tipDTO.getTitle() != null && !tipDTO.getTitle().equals(this.title)) {
             this.title = tipDTO.getTitle();
         }
         
         // Update information if the new value is different from the current one
-        if (this.information == null || !this.information.equals(tipDTO.getInformation())) {
+        if (tipDTO.getInformation() != null && !tipDTO.getInformation().equals(this.information)) {
             this.information = tipDTO.getInformation();
         }
     }

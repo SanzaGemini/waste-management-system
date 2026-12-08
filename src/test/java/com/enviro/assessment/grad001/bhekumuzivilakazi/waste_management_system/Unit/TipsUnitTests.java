@@ -97,6 +97,32 @@ public class TipsUnitTests {
     }
 
     @Test
+    public void testUpdateTipWithNullTitleKeepsExistingTitle() {
+        TipDTO updateDTO = new TipDTO();  // title left null
+        updateDTO.setInformation("Rinse every container before recycling.");
+        when(tipRepository.findById(1L)).thenReturn(Optional.of(tip));
+        when(tipRepository.save(any(Tip.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Tip updatedTip = tipService.updateTip(1L, updateDTO);
+
+        assertEquals("Rinse Containers", updatedTip.getTitle());
+        assertEquals("Rinse every container before recycling.", updatedTip.getInformation());
+    }
+
+    @Test
+    public void testUpdateTipWithNullInformationKeepsExistingInformation() {
+        TipDTO updateDTO = new TipDTO();  // information left null
+        updateDTO.setTitle("Rinse All Containers");
+        when(tipRepository.findById(1L)).thenReturn(Optional.of(tip));
+        when(tipRepository.save(any(Tip.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Tip updatedTip = tipService.updateTip(1L, updateDTO);
+
+        assertEquals("Rinse All Containers", updatedTip.getTitle());
+        assertEquals("Rinse food containers before recycling them.", updatedTip.getInformation());
+    }
+
+    @Test
     public void testUpdateTipNotFound() {
         when(tipRepository.findById(99L)).thenReturn(Optional.empty());
 

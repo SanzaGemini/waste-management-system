@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 /**
@@ -22,6 +23,12 @@ public class Category {
 
     @Column(name = "Title")
     private String title;  // Title of the category
+
+    @OneToMany(mappedBy = "category")
+    private java.util.List<Tip> tips;  // List of tips associated with this category
+
+    @OneToMany(mappedBy = "category")
+    private java.util.List<Guideline> guidelines;  // List of guidelines associated with this category
 
     /**
      * Default constructor for the Category entity.
