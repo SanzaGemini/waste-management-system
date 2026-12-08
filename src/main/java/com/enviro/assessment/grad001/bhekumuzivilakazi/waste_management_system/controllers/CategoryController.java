@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,8 +25,6 @@ import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.m
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CreateGroup;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.response.ApiResponse;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.service.CategoryService;
-
-import jakarta.validation.Valid;
 
 /**
  * This controller provides RESTful endpoints for managing Category resources in the waste management system.
@@ -102,8 +99,12 @@ public class CategoryController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteCategory(@PathVariable Long id){
-        categoryService.deleteCategory(id);  // Delete the category using the service
-        return new ResponseEntity<>(ApiResponse.success("Category deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+        try {
+            categoryService.deleteCategory(id);  // Delete the category using the service
+            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+        } catch (NotFoundException nE) {
+            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the category was not found for deletion
+        }  
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
