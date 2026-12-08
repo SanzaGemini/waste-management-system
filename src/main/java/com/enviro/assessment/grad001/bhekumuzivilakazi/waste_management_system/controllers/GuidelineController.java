@@ -27,8 +27,6 @@ import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.m
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.response.ApiResponse;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.service.GuidelineService;
 
-import jakarta.validation.Valid;
-
 /**
  * This controller handles CRUD operations for the Guideline entity in the waste management system.
  * It exposes RESTful API endpoints for creating, retrieving, updating, and deleting guidelines.
@@ -46,9 +44,8 @@ public class GuidelineController {
      * @param bindingResult Holds validation errors if any.
      * @return A ResponseEntity containing the result of the guideline creation.
      */
-    @Validated(CreateGroup.class)
     @PostMapping
-    public ResponseEntity<ApiResponse<Object>> addGuideline(@RequestBody @Valid GuidelineDTO guidelineDTO, BindingResult bindingResult) {
+    public ResponseEntity<ApiResponse<Object>> addGuideline( @Validated(CreateGroup.class) @RequestBody GuidelineDTO guidelineDTO, BindingResult bindingResult) {
         Guideline savedGuideline = guidelineService.saveGuideline(guidelineDTO);  // Save the guideline using the service
         return new ResponseEntity<>(ApiResponse.success(savedGuideline), HttpStatus.CREATED);  // Return 201 Created
     }
@@ -101,8 +98,12 @@ public class GuidelineController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteGuideline(@PathVariable Long id) {
-        guidelineService.deleteGuideline(id);  // Delete the guideline using the service
-        return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+        try {
+            guidelineService.deleteGuideline(id);  // Delete the guideline using the service
+            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+        } catch (NotFoundException nE) {
+            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the guideline was not found for deletion
+        }
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

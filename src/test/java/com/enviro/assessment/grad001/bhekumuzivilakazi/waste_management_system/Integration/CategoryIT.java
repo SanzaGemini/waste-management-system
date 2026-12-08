@@ -125,14 +125,14 @@ public class CategoryIT {
                 .andExpect(jsonPath("$.message").value("Tip not found with ID: 9999")); // Replace with your specific message
     }
 
-    // @Test
-    // public void testHandleBindException() throws Exception {
-    //     // Simulate a request that will trigger a BindException
-    //     mockMvc.perform(post("/api/v1/tips") // Assuming this endpoint requires a body
-    //             .contentType("application/json")
-    //             .content("{\"title\": \"\"}")) // Assuming title is required but empty
-    //             .andExpect(status().isBadRequest()) // Expect 400 Bad Request
-    //             .andExpect(jsonPath("$.title").value("Title is required")); // Replace with your specific validation message
-    // }
+    @Test
+    public void testHandleBindException() throws Exception {
+        // Simulate a request that will trigger a BindException
+        mockMvc.perform(post("/api/v1/categories") // Assuming this endpoint requires a body
+                .contentType("application/json")
+                .content("{\"title\": \"\"}")) // Assuming title is required but empty
+                .andExpect(status().isBadRequest()) // Expect 400 Bad Request
+                .andExpect(jsonPath("$.data.title").value("Title cannot be blank for Adding a new Category")); // Replace with your specific validation message
+    }
 
 }

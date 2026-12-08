@@ -47,9 +47,9 @@ public class TipController {
      * @param bindingResult Holds validation errors if any.
      * @return A ResponseEntity containing the result of the tip creation.
      */
-    @Validated(CreateGroup.class)
+
     @PostMapping
-    public ResponseEntity<ApiResponse<Object>> addTip(@RequestBody @Valid TipDTO tipDTO, BindingResult bindingResult) {
+    public ResponseEntity<ApiResponse<Object>> addTip(@Validated(CreateGroup.class) @RequestBody TipDTO tipDTO, BindingResult bindingResult) {
         Tip savedTip = tipService.saveTip(tipDTO);  // Save the tip using the service
         return new ResponseEntity<>(ApiResponse.success(savedTip), HttpStatus.CREATED);  // Return 201 Created
     }
@@ -117,9 +117,13 @@ public class TipController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteTip(@PathVariable Long id) {
-        tipService.deleteTip(id);  // Delete the tip using the service
-        List<Tip> remainingTips = tipService.getTips();  // Get the updated list after deletion
-        return new ResponseEntity<>(ApiResponse.success(remainingTips), HttpStatus.OK);  // Return the remaining tips list
+        try {
+            tipService.deleteTip(id);  // Delete the tip using the service
+            List<Tip> remainingTips = tipService.getTips();  // Get the updated list after deletion
+            return new ResponseEntity<>(ApiResponse.success(remainingTips), HttpStatus.OK);  // Return the remaining tips list
+        } catch (NotFoundException nE) {
+            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the tip was not found for deletion
+        }
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

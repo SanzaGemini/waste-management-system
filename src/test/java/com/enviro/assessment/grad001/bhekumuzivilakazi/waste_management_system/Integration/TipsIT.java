@@ -126,14 +126,14 @@ public class TipsIT {
                 .andExpect(jsonPath("$.message").value("Tip not found with ID: 9999"));
     }
 
-    // @Test
-    // public void testHandleBindException() throws Exception {
-    //     // Perform a POST request with invalid data
-    //     mockMvc.perform(post("/api/v1/tips")
-    //             .contentType("application/json")
-    //             .content("{\"title\":\"\"}")) // Invalid data: title is empty
-    //             .andExpect(status().isBadRequest())
-    //             .andExpect(jsonPath("$.status").value("error"))
-    //             .andExpect(jsonPath("$.message").exists());
-    // }
+    @Test
+    public void testHandleBindException() throws Exception {
+        // Perform a POST request with invalid data
+        mockMvc.perform(post("/api/v1/tips")
+                .contentType("application/json")
+                .content("{\"title\":\"\"}")) // Invalid data: title is empty
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value("error"))
+                .andExpect(jsonPath("$.message").exists());
+    }
 }
