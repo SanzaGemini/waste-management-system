@@ -44,12 +44,11 @@ public class TipController {
     /**
      * Creates a new tip.
      * @param tipDTO The data transfer object containing tip details.
-     * @param bindingResult Holds validation errors if any.
      * @return A ResponseEntity containing the result of the tip creation.
      */
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Object>> addTip(@Validated(CreateGroup.class) @RequestBody TipDTO tipDTO, BindingResult bindingResult) {
+    public ResponseEntity<ApiResponse<Object>> addTip(@Validated(CreateGroup.class) @RequestBody TipDTO tipDTO) {
         Tip savedTip = tipService.saveTip(tipDTO);  // Save the tip using the service
         return new ResponseEntity<>(ApiResponse.success(savedTip), HttpStatus.CREATED);  // Return 201 Created
     }

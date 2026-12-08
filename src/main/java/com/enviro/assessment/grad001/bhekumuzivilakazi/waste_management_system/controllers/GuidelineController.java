@@ -41,11 +41,10 @@ public class GuidelineController {
     /**
      * Creates a new guideline.
      * @param guidelineDTO The data transfer object containing guideline details.
-     * @param bindingResult Holds validation errors if any.
      * @return A ResponseEntity containing the result of the guideline creation.
      */
     @PostMapping
-    public ResponseEntity<ApiResponse<Object>> addGuideline( @Validated(CreateGroup.class) @RequestBody GuidelineDTO guidelineDTO, BindingResult bindingResult) {
+    public ResponseEntity<ApiResponse<Object>> addGuideline(@Validated(CreateGroup.class) @RequestBody GuidelineDTO guidelineDTO) {
         Guideline savedGuideline = guidelineService.saveGuideline(guidelineDTO);  // Save the guideline using the service
         return new ResponseEntity<>(ApiResponse.success(savedGuideline), HttpStatus.CREATED);  // Return 201 Created
     }

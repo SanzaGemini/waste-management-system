@@ -137,7 +137,8 @@ public class GuidelineIT {
                 .contentType("application/json")
                 .content("{\"title\": \"\"}")) // Assuming title is required but empty
                 .andExpect(status().isBadRequest()) // Expect 400 Bad Request
-                .andExpect(jsonPath("$.title").value("Title is required")); // Replace with your specific validation message
+                .andExpect(jsonPath("$.data.title").value("Title cannot be blank or Null or Less than 2 characters.")); 
     }
+
 
 }

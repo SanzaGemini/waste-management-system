@@ -10,14 +10,14 @@ import jakarta.validation.constraints.Size;
  */
 public class GuidelineDTO {
     
-    @NotNull(groups = CreateGroup.class, message = "Title cannot be null during Adding")
-    @NotBlank(groups = CreateGroup.class, message =  "Title cannot be blank during Adding")
-    @Size(min = 2, groups = CreateGroup.class, message = "Title must have at least 2 characters")
+    @NotNull(groups = CreateGroup.class, message = "Title cannot be blank or Null or Less than 2 characters.")
+    @NotBlank(groups = CreateGroup.class, message =  "Title cannot be blank or Null or Less than 2 characters.")
+    @Size(min = 2, groups = CreateGroup.class, message = "Title cannot be blank or Null or Less than 2 characters.")
     private String title;  // The title of the guideline
     
-    @NotNull(groups = CreateGroup.class, message = "Description cannot be null during Adding")
-    @NotBlank(groups = CreateGroup.class, message =  "Description cannot be blank during Adding")
-    @Size(min = 2, groups = CreateGroup.class, message = "Description must have at least 2 characters")
+    @NotNull(groups = CreateGroup.class, message = "Description cannot be blank or Null or Less than 2 characters.")
+    @NotBlank(groups = CreateGroup.class, message =  "Description cannot be blank or Null or Less than 2 characters.")
+    @Size(min = 2, groups = CreateGroup.class, message = "Description cannot be blank or Null or Less than 2 characters.")
     private String information;  // The description or information about the guideline
 
     /**
