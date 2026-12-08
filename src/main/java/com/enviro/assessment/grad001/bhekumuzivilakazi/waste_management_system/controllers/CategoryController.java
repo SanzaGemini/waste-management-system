@@ -43,15 +43,13 @@ public class CategoryController {
     /**
      * Creates a new category.
      * @param categoryDTO The data transfer object containing category details.
-     * @param bindingResult Holds validation errors if any.
      * @return A ResponseEntity containing the result of the category creation.
      */
-    @Validated(CreateGroup.class)
     @PostMapping
-    public ResponseEntity<ApiResponse<Object>> addCategory(@RequestBody @Valid CategoryDTO categoryDTO, BindingResult bindingResult){
+    public ResponseEntity<ApiResponse<Object>> addCategory(@RequestBody @Validated(CreateGroup.class) CategoryDTO categoryDTO){
         // Call service to save the category and return the response with success status
         Category savedCategory = categoryService.saveCategory(categoryDTO); 
-        return new ResponseEntity<>(ApiResponse.success(savedCategory), HttpStatus.CREATED); // Return 201 Created
+        return new ResponseEntity<>(ApiResponse.success(savedCategory), HttpStatus.CREATED); // Return 201 Creted
     }
 
     /**
