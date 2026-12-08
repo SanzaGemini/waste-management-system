@@ -114,7 +114,7 @@ public class GuidelineIT {
         Guideline guideline = guidelineRepository.save(new Guideline(guidelineDTO));
         // Perform the DELETE request
         mockMvc.perform(delete("/api/v1/guidelines/{id}", guideline.getId()))
-                .andExpect(status().isNoContent())
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("success"))  // Check the status field
                 .andExpect(jsonPath("$.message").value("Request was successful"))  // Check the message
                 .andExpect(jsonPath("$.data").value("Guideline deleted successfully")); // Check the remaining guideline title

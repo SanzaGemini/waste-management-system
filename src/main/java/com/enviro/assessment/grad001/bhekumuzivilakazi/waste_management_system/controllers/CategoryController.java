@@ -101,7 +101,7 @@ public class CategoryController {
     public ResponseEntity<ApiResponse<Object>> deleteCategory(@PathVariable Long id){
         try {
             categoryService.deleteCategory(id);  // Delete the category using the service
-            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully"), HttpStatus.OK);  // Return 204 No Content
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the category was not found for deletion
         }  

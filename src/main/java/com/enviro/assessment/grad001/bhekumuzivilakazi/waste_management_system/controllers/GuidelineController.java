@@ -99,7 +99,7 @@ public class GuidelineController {
     public ResponseEntity<ApiResponse<Object>> deleteGuideline(@PathVariable Long id) {
         try {
             guidelineService.deleteGuideline(id);  // Delete the guideline using the service
-            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully"), HttpStatus.NO_CONTENT);  // Return 204 No Content
+            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully"), HttpStatus.OK);  // Return 204 No Content
         } catch (NotFoundException nE) {
             return NotFoundException.handleNotFoundException(nE);  // Handle the case where the guideline was not found for deletion
         }

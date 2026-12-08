@@ -111,7 +111,7 @@ public class CategoryIT {
 
         // Perform the DELETE request
         mockMvc.perform(delete("/api/v1/categories/{id}", category.getId()))
-                .andExpect(status().isNoContent())
+                .andExpect(status().isOk()) // Expect 200 OK
                 .andExpect(jsonPath("$.status").value("success"))  // Check the status field
                 .andExpect(jsonPath("$.message").value("Request was successful"))  // Check the message
                 .andExpect(jsonPath("$.data").value("Category deleted successfully"));  // Check the remaining category

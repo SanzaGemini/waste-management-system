@@ -12,8 +12,6 @@ import jakarta.validation.constraints.Size;
  */
 public class CategoryDTO {
 
-    @Valid
-
     @NotNull(groups = CreateGroup.class, message = "Title cannot be blank or Null or Less than 2 characters.")
     @NotBlank(groups = CreateGroup.class, message =  "Title cannot be blank or Null or Less than 2 characters.")
     @Size(min = 2, groups = CreateGroup.class, message = "Title cannot be blank or Null or Less than 2 characters.")
