@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.BindExceptionHandler;
-import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.NotFoundException;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.Category;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CategoryDTO;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CreateGroup;
@@ -56,12 +55,9 @@ public class CategoryController {
      */
     @GetMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> getCategoryById(@PathVariable Long id){
-        try {
-            Category category = categoryService.getCategoryById(id).get();  
-            return new ResponseEntity<>(ApiResponse.success(category), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);  
-        }
+        
+        Category category = categoryService.getCategoryById(id).get();  
+        return new ResponseEntity<>(ApiResponse.success(category), HttpStatus.OK);
        
     }
 
@@ -84,12 +80,10 @@ public class CategoryController {
     @PutMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> updateCategory(@PathVariable Long id, @RequestBody CategoryDTO categoryDTO){
           // Update the category
-        try {
-            Category updatedCategory = categoryService.updateCategory(id, categoryDTO);  
-            return new ResponseEntity<>(ApiResponse.success(updatedCategory), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);  
-        } 
+        
+        Category updatedCategory = categoryService.updateCategory(id, categoryDTO);  
+        return new ResponseEntity<>(ApiResponse.success(updatedCategory), HttpStatus.OK);
+      
     }
 
     /**
@@ -99,12 +93,10 @@ public class CategoryController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteCategory(@PathVariable Long id){
-        try {
-            categoryService.deleteCategory(id);  // Delete the category using the service
-            return new ResponseEntity<>(ApiResponse.success("Category deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the category was not found for deletion
-        }  
+     
+        categoryService.deleteCategory(id);  // Delete the category using the service
+        return new ResponseEntity<>(ApiResponse.success("Category deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
+      
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

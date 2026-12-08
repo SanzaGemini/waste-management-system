@@ -55,7 +55,7 @@ public class TipService {
 
         // If the tip is not found, throw a NotFoundException
         if (!tip.isPresent()) {
-            throw new NotFoundException("Tip not found with ID: " + id);
+            throw new NotFoundException("Tip with ID " + id + " could not be found");
         }
 
         return tip;  // Return the found tip

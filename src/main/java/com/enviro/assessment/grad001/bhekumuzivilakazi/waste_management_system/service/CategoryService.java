@@ -56,7 +56,7 @@ public class CategoryService {
 
         // If the category is not found, throw a NotFoundException
         if (!category.isPresent()) {
-            throw new NotFoundException("Category could not be found");
+            throw new NotFoundException("Category with ID " + id + " could not be found");
         }
 
         // Return the found category

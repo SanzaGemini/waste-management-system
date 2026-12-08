@@ -120,9 +120,9 @@ public class CategoryIT {
     @Test
     public void testHandleNotFoundException() throws Exception {
         // Simulate a NotFoundException by calling an endpoint that will throw the exception
-        mockMvc.perform(get("/api/v1/tips/9999")) // Use an ID that doesn't exist
+        mockMvc.perform(get("/api/v1/categories/9999")) // Use an ID that doesn't exist
                 .andExpect(status().isNotFound()) // Expect 404 Not Found
-                .andExpect(jsonPath("$.message").value("Tip not found with ID: 9999")); // Replace with your specific message
+                .andExpect(jsonPath("$.message").value("Category with ID 9999 could not be found")); // Replace with your specific message
     }
 
     @Test

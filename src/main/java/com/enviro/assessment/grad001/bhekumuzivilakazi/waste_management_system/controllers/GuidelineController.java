@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.BindExceptionHandler;
-import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.NotFoundException;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CreateGroup;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.Guideline;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.GuidelineDTO;
@@ -55,12 +54,8 @@ public class GuidelineController {
      */
     @GetMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> getGuidelineById(@PathVariable Long id) {
-        try {
-            Guideline guideline = guidelineService.getGuidelineById(id).get();
-            return new ResponseEntity<>(ApiResponse.success(guideline), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);
-        }
+        Guideline guideline = guidelineService.getGuidelineById(id).get();
+        return new ResponseEntity<>(ApiResponse.success(guideline), HttpStatus.OK);
     }
 
     /**
@@ -81,12 +76,8 @@ public class GuidelineController {
      */
     @PutMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> updateGuideline(@PathVariable Long id, @RequestBody GuidelineDTO guidelineDTO) {
-        try {
-            Guideline updatedGuideline = guidelineService.updateGuideline(id, guidelineDTO);  // Update the guideline using the service
-            return new ResponseEntity<>(ApiResponse.success(updatedGuideline), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);
-        }
+        Guideline updatedGuideline = guidelineService.updateGuideline(id, guidelineDTO);  // Update the guideline using the service
+        return new ResponseEntity<>(ApiResponse.success(updatedGuideline), HttpStatus.OK);
     }
 
     /**
@@ -96,12 +87,10 @@ public class GuidelineController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteGuideline(@PathVariable Long id) {
-        try {
-            guidelineService.deleteGuideline(id);  // Delete the guideline using the service
-            return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the guideline was not found for deletion
-        }
+       
+        guidelineService.deleteGuideline(id);  // Delete the guideline using the service
+        return new ResponseEntity<>(ApiResponse.success("Guideline deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
+      
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

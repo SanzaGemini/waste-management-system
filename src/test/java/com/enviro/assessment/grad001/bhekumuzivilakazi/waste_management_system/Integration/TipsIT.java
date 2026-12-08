@@ -123,7 +123,7 @@ public class TipsIT {
         mockMvc.perform(get("/api/v1/tips/{id}", 9999))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value("failed"))
-                .andExpect(jsonPath("$.message").value("Tip not found with ID: 9999"));
+                .andExpect(jsonPath("$.message").value("Tip with ID 9999 could not be found"));
     }
 
     @Test

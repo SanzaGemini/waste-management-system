@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.BindExceptionHandler;
-import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.exceptions.NotFoundException;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.CreateGroup;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.Tip;
 import com.enviro.assessment.grad001.bhekumuzivilakazi.waste_management_system.models.TipDTO;
@@ -57,12 +56,10 @@ public class TipController {
      */
     @GetMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> getTipById(@PathVariable Long id) {
-        try {
-            Tip tip = tipService.getTipById(id).get();
-            return new ResponseEntity<>(ApiResponse.success(tip), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);
-        } 
+        
+        Tip tip = tipService.getTipById(id).get();
+        return new ResponseEntity<>(ApiResponse.success(tip), HttpStatus.OK);
+       
     }
 
     /**
@@ -98,12 +95,8 @@ public class TipController {
      */
     @PutMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> updateTip(@PathVariable Long id, @RequestBody TipDTO tipDTO) {
-        try {
-            Tip updatedTip = tipService.updateTip(id, tipDTO);  // Update the tip using the service
-            return new ResponseEntity<>(ApiResponse.success(updatedTip), HttpStatus.OK);
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);
-        }
+        Tip updatedTip = tipService.updateTip(id, tipDTO);  // Update the tip using the service
+        return new ResponseEntity<>(ApiResponse.success(updatedTip), HttpStatus.OK);
     }
 
     /**
@@ -113,12 +106,9 @@ public class TipController {
      */
     @DeleteMapping("{id}")
     public ResponseEntity<ApiResponse<Object>> deleteTip(@PathVariable Long id) {
-        try {
-            tipService.deleteTip(id);  // Delete the tip using the service
-            return new ResponseEntity<>(ApiResponse.success("Tip deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
-        } catch (NotFoundException nE) {
-            return NotFoundException.handleNotFoundException(nE);  // Handle the case where the tip was not found for deletion
-        }
+        
+        tipService.deleteTip(id);  // Delete the tip using the service
+        return new ResponseEntity<>(ApiResponse.success("Tip deleted successfully with ID: " + id), HttpStatus.OK);  // Return 200 OK
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
